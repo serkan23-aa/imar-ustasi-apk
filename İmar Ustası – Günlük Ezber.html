@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İmar Ustası – Günlük Ezber</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf5ea;--card:#fff;--ink:#1b2437;--mut:#6b7488;--ac:#e8590c;--ac2:#2b8a6e;--bad:#d6336c;--line:#e7dfcc;--grid:rgba(27,36,55,.06);--okbg:#e3f6ee;--nobg:#fde6ee;--tip:#fff3d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--card:#18233a;--ink:#eef2f7;--mut:#9aa6bd;--ac:#ff9f43;--ac2:#3fbf95;--bad:#ff6b9a;--line:#2a3856;--grid:rgba(255,255,255,.05);--okbg:#12392e;--nobg:#3d1626;--tip:#3a3115;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1626;--card:#18233a;--ink:#eef2f7;--mut:#9aa6bd;--ac:#ff9f43;--ac2:#3fbf95;--bad:#ff6b9a;--line:#2a3856;--grid:rgba(255,255,255,.05);--okbg:#12392e;--nobg:#3d1626;--tip:#3a3115;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:Fredoka,system-ui,sans-serif;min-height:100vh}
+#app{max-width:480px;margin:0 auto;padding:16px 16px 40px}
+h1{margin:6px 0 2px;font-size:28px}h2{font-size:21px;margin:10px 0}p{margin:6px 0}.mut{color:var(--mut);font-size:14px}.c{text-align:center}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin-top:14px;box-shadow:0 5px 0 var(--line)}
+.big{font-size:56px;line-height:1.1}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.chip{display:inline-block;background:var(--tip);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:16px;background:var(--ac);color:#fff;font:600 17px Fredoka,system-ui,sans-serif;margin-top:14px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(3px);box-shadow:none}.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.ans{font-size:34px;font-weight:600;color:var(--ac);text-align:center;margin:16px 0;animation:pop .35s}
+.tip{background:var(--tip);border-radius:14px;padding:10px 12px;font-size:15px}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;margin-top:10px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:500 16px Fredoka,system-ui,sans-serif}
+.opt.ok{border-color:var(--ac2);background:var(--okbg)}.opt.no{border-color:var(--bad);background:var(--nobg)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ac2);transition:width .4s}
+.top{display:flex;align-items:center;gap:10px;font-weight:600}.back{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:6px 12px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.t{aspect-ratio:1;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 12px Fredoka,system-ui,sans-serif;padding:0}
+.t b{font-size:19px}.t.test{border-style:dashed}.t.done{background:var(--ac2);border-color:var(--ac2);color:#fff}.t.now{border-color:var(--ac);animation:pulse 1.4s infinite}.t.lock{opacity:.4}
+.cf{position:fixed;top:-30px;font-size:26px;pointer-events:none;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(420deg)}}@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(232,89,12,.25)}}
+.ft{margin-top:22px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;align-items:center;gap:8px}.ft button{border:0;background:none;color:var(--mut);text-decoration:underline;font:inherit}
+</style></head><body><div id="app"></div>
+<script>
+const D=[
+["🧩","Tanımlar",[
+["Asma kat, ait olduğu bağımsız bölümün en az kaçı olmalı?","1/3","Üçte bir: asma kat ‘mini’ olamaz",["1/2","1/4","1/5"]],
+["Asma katın iç yüksekliği en az?","2.40 m","Yola bakan cepheye merdivenle birlikte en çok 3.00 m yaklaşır"],
+["Atrium: karşılıklı iki uzun kenar arası en az?","3.00 m","Atrium = 3 metrelik gökyüzü"],
+["Avlunun kısa kenarı en az?","5.00 m","Avlu geniştir: 5 m"],
+["Çardak (kameriye), bina bahçesinin en çok yüzde kaçı?","%5"]]],
+["📐","Parsel ölçüleri",[
+["4 katlı konutta, bitişik nizam min parsel genişliği?","6.00 m"],
+["10+ katlı, bitişik nizam min parsel genişliği?","12.00 m","4 kat → 6, 10 kat → 12"],
+["5–9 kat arası, her ilave kat için genişliğe eklenen?","60 cm","Her kat +60 cm"],
+["Konut parselinde ön bahçesiz nizamda min derinlik?","13.00 m","On üç: uğursuz ama şart!"],
+["Akaryakıt istasyonu min parsel genişliği/derinliği?","40.00 m","Sanayi 30, akaryakıt 40"]]],
+["🛣️","Yol → kat adedi",[
+["Yol ≤ 7 m ise en çok kaç kat?","2 kat","Tablo: 2-3-4-5-6-8-10-14-18"],
+["Yol 10–12 m ise en çok kaç kat?","4 kat"],
+["Yol 15–20 m ise en çok kaç kat?","6 kat"],
+["Yol 20–25 m ise en çok kaç kat?","8 kat"],
+["Yol 25–35 m ise en çok kaç kat?","10 kat"],
+["Yol 50 m’den geniş ise en çok kaç kat?","18 kat","Zirve: 18"]]],
+["📍","Kotlandırma",[
+["Planda aksi yoksa kotlandırma esası nedir?","Yoldan","",["Tabii zeminden","Parsel ortasından","Köşeden"]],
+["Tretuvar, yol seviyesinin (kırmızı kot) kaç üstüdür?","0.18 m","18 cm bordür"],
+["Zemin kat kotu en çok kaç m yükselirse kademe şart?","3.50 m"],
+["Her kademe cephe boyunca en az kaç m?","4.50 m"],
+["Tabii zemin yoldan yüksekse, ön bahçe en az kaç m iken tabii zeminden kot verilir?","10.00 m","Yüksekte 10, aşağıda 12"]]],
+["🏠","Taban alanı & emsal",[
+["Taban alanı hangi alan üzerinden hesaplanır?","Net imar parseli","",["Brüt arsa alanı","Tapu alanı","Yapı inşaat alanı"]],
+["Bekçi/kontrol kulübesi, en çok kaç m² ise taban alanına girmez?","6 m²"],
+["Kameriye, pergola vb. bahçe alanının en çok kaçı (taban dışı)?","%20","Balkon da net alanın %20’sine kadar emsal dışı"],
+["Zorunlu kapıcı dairesinden emsal dışı kalan toplam?","70 m²"],
+["Bodrumdaki ortak sosyal alanlar emsal alanının en çok yüzde kaçı (+1000 m²) emsal dışı?","%5"]]],
+["🌳","Bahçe mesafeleri",[
+["Ön bahçe en az?","5.00 m"],
+["Yan ve arka bahçe en az?","3.00 m","5 - 3 - 3"],
+["4 katın üzerindeki her kat için yan/arka bahçeye eklenen?","0.50 m"],
+["Bina 60.50 m ve üzeriyse parsel sınırından en az çekme?","15.00 m"],
+["Zemine oturan alan dışında kalan her kaç m² için 1 ağaç dikilir?","30 m²"]]],
+["📏","Kat yükseklikleri",[
+["Konut bölgesinde normal kat yüksekliği en çok?","3.60 m"],
+["Zemininde ticaret yapılabilen konut bölgesinde zemin kat en çok?","4.50 m"],
+["Asma katlı zemin kat (ticaret) en çok?","5.50 m"],
+["İskân edilen katların iç yüksekliği en az?","2.60 m"],
+["Banyo, WC, kiler, merdiven altı iç yüksekliği en az inebilir?","2.20 m","Yaşam 2.60, ıslak/servis 2.20"]]],
+["🛋️","Piyes ölçüleri",[
+["Oturma odası: dar kenar · net alan?","3.00 m · 12.00 m²","3 × 12"],
+["Yatak odası: dar kenar · net alan?","2.50 m · 9.00 m²"],
+["Mutfak: dar kenar · net alan?","1.50 m · 3.30 m²"],
+["Banyo: dar kenar · net alan?","1.50 m · 3.00 m²"],
+["WC: dar kenar · net alan?","1.00 m · 1.20 m²"],
+["Hol ve koridor genişliği en az?","1.20 m"]]],
+["♿","Giriş & rampa",[
+["Umumi binalarda bina giriş koridoru en az?","2.20 m"],
+["Diğer binalarda giriş koridoru en az?","1.50 m"],
+["Ön bahçeden girişte bordürden en çok ne kadar inilir/çıkılır?","2.00 m","Ön bahçe ≥ 10 m ise"],
+["15 cm’ye kadar yükseklikteki rampanın en fazla eğimi?","%8","1:12 = %8; 100 cm üstü 1:20 = %5",["%5","%6","%7"]],
+["Rampa küpeşte çapı?","32–45 mm","",["25–40 mm","20–32 mm","40–55 mm"]]]],
+["🪜","Merdiven",[
+["Konutlarda ortak merdiven kolu genişliği en az?","1.20 m","Daire içi 1.00 m, diğer yapılar 1.50 m"],
+["Asansörsüz binada basamak yüksekliği en çok?","0.16 m"],
+["Asansörlü binada basamak yüksekliği en çok?","0.18 m","Asansör varsa +2 cm"],
+["Basamak genişliği formülü?","2a + b = 60–64","a yükseklik, b genişlik (min 0.27 m)",["a + b = 60–64","2a + b = 45–50","a + 2b = 60–64"]],
+["Yüksekliği kaç m’den az olan merdiven altları kapatılır?","1.80 m"]]],
+["💡","Işıklık & baca",[
+["1–6 katlı binada ışıklık: dar kenar · alan en az?","1.50 m · 4.50 m²"],
+["7+ katlı binada ışıklık: dar kenar · alan en az?","2.00 m · 9.00 m²"],
+["Hava bacası asgari ölçüsü?","0.60 × 0.60 m","",["0.50 × 0.50 m","0.80 × 0.80 m","0.60 × 1.00 m"]],
+["Asgari ışıklıktan her katta en çok kaç piyes faydalanır?","4 piyes"],
+["Hava bacalarından hangi tesisat geçirilemez?","Elektrik ve doğalgaz","",["Su ve kalorifer","Yalnız doğalgaz","Telefon ve internet"]]]],
+["🛗","Asansör",[
+["Kaç katlı binada asansör tesisi zorunlu?","4 ve üzeri","3 katta sadece yer bırakılır"],
+["Tek asansörlü binada kabin: dar kenar · alan en az?","1.20 m · 1.80 m²"],
+["Asansör kapısı net geçiş genişliği en az?","0.90 m"],
+["Zemin üstünde kaç konuttan fazlasında en az 2 asansör gerekir?","20 konut"],
+["10+ katlı binada sedye asansörü alanı en az?","2.52 m²","Dar kenar 1.20 m, kapı 1.10 m"]]],
+["🏗️","Çatı · çıkma · duvar",[
+["Çatı mahya yüksekliği en çok?","5.00 m"],
+["Merdiven evi/ışıklık çatı örtüsünü en çok ne kadar aşar?","0.60 m"],
+["Teras çatı parapeti?","1.10 m"],
+["Çıkma, yol cephesinde yaklaşma sınırından en çok ne kadar taşar?","1.50 m","Saçak: 1.00 m"],
+["Çıkma altı ile zemin arası dik mesafe en az?","2.40 m"],
+["Yol cephesinde bahçe duvarı en çok?","0.50 m","Yol gerisinde 1.50 m, parmaklık 1.00 m"]]],
+["📜","Ruhsat & iskân",[
+["Yapı ruhsat süresi?","5 yıl"],
+["Ruhsattan sonra kaç yıl içinde inşaata başlanmazsa ruhsatsız sayılır?","2 yıl"],
+["Ruhsat süresi en çok kaç kez yenilenebilir?","2 kere"],
+["Uygun yapıya kullanma izin belgesi kaç gün içinde düzenlenir?","30 gün"],
+["Katı yakıtlı binada bağımsız bölüm başına odunluk/kömürlük?","5–10 m²","",["3–6 m²","8–15 m²","10–20 m²"]]]]
+];
+const P=[];D.forEach((d,i)=>d[2].forEach(f=>P.push({q:f[0],a:f[1],t:f[2]||"",w:f[3],d:i})));
+const E=s=>document.getElementById(s),shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+let S={start:null,done:{},xp:0,all:false},V={v:"home"};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("imar")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("imar",JSON.stringify(S))}catch(e){}};
+const mid=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const dayNow=()=>S.start?Math.round((mid()-S.start)/864e5)+1:0;
+const LV=[[0,"Çırak 🪵"],[150,"Stajyer Mimar 📐"],[400,"Mimar 🏛️"],[800,"Başmimar 🏗️"],[1300,"İmar Ustası 👑"]];
+const rank=()=>LV.filter(l=>S.xp>=l[0]).pop();
+const streak=()=>{let n=Math.min(dayNow(),24);if(!S.done[n])n--;let c=0;while(n>0&&S.done[n]){c++;n--}return c};
+const info=d=>d<=14?{e:D[d-1][0],t:D[d-1][1]}:{e:d==24?"👑":"🎯",t:d==24?"Final Boss":"Test günü "+(d-14)};
+const key=a=>a.replace(/\d+(?:\.\d+)?/g,"#");
+function opts(f){
+ let w=f.w?f.w.slice():[...new Set(P.filter(p=>p.a!==f.a&&key(p.a)==key(f.a)).map(p=>p.a))];
+ w=shuf(w);
+ if(w.length<3){const m=f.a.match(/\d+(?:\.\d+)?/);if(m){const n=+m[0],dec=(m[0].split(".")[1]||"").length,s=dec?(n<1?.1:.5):(n>=10?5:1);
+  [n-s,n+s,n+2*s,n+3*s].forEach(v=>{const r=f.a.replace(m[0],v.toFixed(dec));if(v>0&&r!==f.a&&!w.includes(r)&&w.length<3)w.push(r)})}}
+ shuf(P).forEach(p=>{if(w.length<3&&p.a!==f.a&&!w.includes(p.a))w.push(p.a)});
+ return shuf([f.a,...w.slice(0,3)]);
+}
+const mk=(p,rev)=>({f:p,o:opts(p),rev});
+function render(k){const m={home,learn,quiz,res};E("app").innerHTML=m[V.v]();if(!k)window.scrollTo(0,0)}
+function home(){
+ const n=dayNow(),r=rank();
+ let h="<h1>İmar Ustası 🏗️</h1><p class=mut>Planlı Alanlar İmar Yönetmeliği · 14 gün ezber + 10 gün test</p>";
+ if(!n)return h+`<div class="card c"><div class=big>☀️</div><h2>Günaydın Serkan!</h2><p>Her gün küçük kartlar, mini quiz ve XP. 14 günde ezberle, sonraki 10 günde testlerle pekiştir.</p><button class=btn onclick="S.start=mid();save();render()">Maceraya başla 🚀</button></div>`;
+ const d=Math.min(n,24),i=info(d),dn=Object.keys(S.done).length;
+ h+=`<div class=row><span class=chip>🔥 ${streak()} gün seri</span><span class=chip>⭐ ${S.xp} XP</span><span class=chip>${r[1]}</span></div>`;
+ h+=n>24?`<div class="card c"><div class=big>🎓</div><h2>24 günü bitirdin!</h2><p class=mut>İstediğin günü yeniden oynayabilirsin.</p></div>`:
+ `<div class="card c"><span class=chip>Gün ${d} · ${d<=14?"Ezber":"Test"}</span><div class=big>${i.e}</div><h2>${i.t}</h2><button class=btn onclick="go(${d})">${S.done[d]?"Tekrar oyna 🔁":"Bugünün görevi: Başla!"}</button></div>`;
+ h+=`<div class=card><b>Yolculuk</b> <span class=mut>${dn}/24 gün</span><div class=bar><i style="width:${dn/24*100}%"></i></div><div class=grid>`;
+ for(let x=1;x<=24;x++){const un=x<=n||S.all,c=(S.done[x]?"done ":"")+(x==n?"now ":"")+(x>14?"test ":"")+(un?"":"lock");
+  h+=`<button class="t ${c}" ${un?`onclick="go(${x})"`:"disabled"}><b>${un?info(x).e:"🔒"}</b>${x}</button>`}
+ h+=`</div><p class=mut style="font-size:12px">Düz: ezber günleri · Kesikli: test günleri</p></div>`;
+ return h+`<div class=ft><label><input type=checkbox ${S.all?"checked":""} onchange="S.all=this.checked;save();render()"> Önizleme: tüm günleri aç</label><button onclick="V.rs?(S={start:null,done:{},xp:0,all:false},save(),V={v:'home'}):V.rs=1;render()">${V.rs?"Emin misin? Tekrar dokun":"Sıfırla"}</button></div>`;
+}
+const top=()=>`<div class=top><button class=back onclick="V={v:'home'};render()">←</button><span>${info(V.day).e} Gün ${V.day} · ${info(V.day).t}</span></div>`;
+function go(d){if(d<=14){V={v:"learn",day:d,i:0,show:0};render()}else startQuiz(d)}
+function learn(){
+ const F=D[V.day-1][2],f=F[V.i],last=V.i==F.length-1;
+ return top()+`<div class=bar><i style="width:${V.i/F.length*100}%"></i></div><div class=card><span class=chip>Kart ${V.i+1}/${F.length}</span><h2>${f[0]}</h2>`+
+ (V.show?`<div class=ans>${f[1]}</div>${f[2]?`<div class=tip>💡 ${f[2]}</div>`:""}<button class=btn onclick="nextCard()">${last?"Mini quize geç 🎮":"Anladım, sıradaki →"}</button>`:
+ `<p class=mut>Önce kendin tahmin et, sonra bak!</p><button class=btn onclick="V.show=1;render(1)">Cevabı göster 👀</button>`)+`</div>`;
+}
+function nextCard(){if(V.i==D[V.day-1][2].length-1)startQuiz(V.day);else{V.i++;V.show=0;render()}}
+function startQuiz(d){
+ let qs;
+ if(d<=14){const i=d-1;qs=shuf([...P.filter(p=>p.d==i).map(p=>mk(p)),...shuf(P.filter(p=>p.d<i)).slice(0,3).map(p=>mk(p,1))])}
+ else qs=shuf(P).slice(0,10).map(p=>mk(p));
+ V={v:"quiz",day:d,qs,qi:0,ok:0,n:qs.length,pick:null};render();
+}
+function quiz(){
+ const q=V.qs[V.qi],p=V.pick!=null,good=p&&q.o[V.pick]==q.f.a;
+ let h=top()+`<div class=bar><i style="width:${V.qi/V.qs.length*100}%"></i></div><div class=card><span class=chip>${q.rev?"🔁 Tekrar":q.retry?"🔂 Bir daha dene":"Soru "+(V.qi+1)}</span><h2>${q.f.q}</h2>`;
+ q.o.forEach((o,i)=>{const c=p?(o==q.f.a?"ok":i==V.pick?"no":""):"";h+=`<button class="opt ${c}" ${p?"disabled":`onclick="pick(${i})"`}>${o}</button>`});
+ if(p){h+=`<p><b>${good?["Süper! 🎯","Aynen öyle! ⭐","Mimar gözü! 👀","Harika! 🔥"][V.qi%4]:"Olsun, bir daha karşına çıkacak 💪"}</b></p>`+(q.f.t?`<div class=tip>💡 ${q.f.t}</div>`:"")+`<button class=btn onclick="next()">Devam →</button>`}
+ return h+`</div>`;
+}
+function pick(i){const q=V.qs[V.qi];if(V.pick!=null)return;V.pick=i;
+ if(q.o[i]==q.f.a){if(!q.retry)V.ok++}else if(!q.retry)V.qs.push({...q,retry:1,rev:0,o:shuf(q.o)});render(1)}
+function next(){V.pick=null;V.qi++;V.qi>=V.qs.length?finish():render()}
+function finish(){
+ const first=!S.done[V.day],r=V.ok/V.n;
+ V.gain=first?V.ok*10+(r==1?20:0)+(V.day<=14?10:0):V.ok*2;S.xp+=V.gain;S.done[V.day]=1;save();V.v="res";render();if(r>=.7)boom();
+}
+function res(){
+ const r=V.ok/V.n;
+ return `<div class="card c"><div class=big>${r==1?"🏆":r>=.7?"🎉":r>=.4?"💪":"🌱"}</div><h2>${V.ok}/${V.n} ilk denemede doğru</h2><p>${r==1?"Kusursuz! Bugünün ustası sensin.":r>=.7?"Harika gidiyorsun!":"Yarın daha iyi olacak. İstersen hemen tekrar oyna."}</p><div class=row><span class=chip>+${V.gain} XP</span><span class=chip>🔥 ${streak()} gün seri</span></div><p>${rank()[1]}</p><button class=btn onclick="go(${V.day})">Tekrar oyna 🔁</button><button class="btn alt" onclick="V={v:'home'};render()">Ana sayfa</button></div>`;
+}
+function boom(){for(let i=0;i<26;i++){const s=document.createElement("span");s.className="cf";s.textContent=["🎉","⭐","🏗️","📐","✨"][i%5];s.style.left=Math.random()*95+"vw";s.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3800)}}
+render();
+</script></body></html>
